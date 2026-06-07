@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Play & Earn Rewards - Nền Tảng Tích Điểm Đổi Thưởng</title>
+    <!-- Nhúng thư viện Tailwind CSS để giao diện siêu đẹp -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .neon-glow { text-shadow: 0 0 10px rgba(0, 255, 136, 0.5); }
+        .btn-pulse { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.4); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+        }
+    </style>
+</head>
+<body class="bg-[#0b0f19] text-white font-sans antialiased">
+
+    <!-- 1. MÀN HÌNH ĐĂNG NHẬP / ĐĂNG KÝ (GIẢ LẬP) -->
+    <div id="auth-screen" class="flex min-h-screen flex-col justify-center px-6 py-12 lg:px-8">
+        <div class="sm:mx-auto sm:w-full sm:max-w-md text-center">
+            <div class="mx-auto h-16 w-16 bg-[#151d30] border border-[#00ff88] rounded-2xl flex items-center justify-center text-[#00ff88] text-2xl shadow-lg">
+                <i class="fa-solid fa-gift text-2xl"></i>
+            </div>
+            <h2 class="mt-6 text-center text-3xl font-bold tracking-tight text-white neon-glow">Play & Earn Rewards</h2>
+            <p class="mt-2 text-center text-sm text-gray-400">Xem quảng cáo • Tích điểm • Rút tiền MoMo</p>
+        </div>
+
+        <div class="mt-10 sm:mx-auto sm:w-full sm:max-w-md">
+            <div class="bg-[#151d30] px-6 py-8 shadow-2xl rounded-2xl border border-gray-800 sm:px-10">
+                <form class="space-y-6" onsubmit="handleLogin(event)">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300">Địa chỉ Email</label>
+                        <input type="email" required class="mt-2 block w-full rounded-xl border-0 bg-[#1e2942] py-3 text-white shadow-sm ring-1 ring-inset ring-gray-700 placeholder-gray-500 focus:ring-2 focus:ring-inset focus:ring-[#00ff88] sm:text-sm" placeholder="username@gmail.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-300">Mật khẩu</label>
+                        <input type="password" required class="mt-2 block w-full rounded-xl border-0 bg-[#1e2942] py-3 text-white shadow-sm ring-1 ring-inset ring-gray-700 focus:ring-2 focus:ring-inset focus:ring-[#00ff88] sm:text-sm" placeholder="••••••••">
+                    </div>
+
+                    <button type="submit" class="flex w-full justify-center rounded-xl bg-[#00ff88] px-4 py-3 text-sm font-bold text-[#0b0f19] shadow-md hover:bg-[#00e177] transition-all duration-200">
+                        Đăng Nhập Ngay
+                    </button>
+                </form>
+
+                <p class="mt-6 text-center text-xs text-gray-400">
+                    Chưa có tài khoản? <a href="#" class="font-semibold text-[#00ff88] hover:underline">Đăng ký tại đây</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. GIAO DIỆN CHÍNH (DASHBOARD) - ẨN BẰNG HIDDEN -->
+    <div id="main-dashboard" class="hidden min-h-screen bg-[#0b0f19] pb-12">
+        <!-- Thanh điều hướng Header -->
+        <header class="bg-[#151d30] border-b border-gray-800 px-4 py-4 shadow-md sticky top-0 z-50">
+            <div class="max-w-4xl mx-auto flex justify-between items-center">
+                <div class="flex items-center space-x-3">
+                    <span class="text-[#00ff88] text-xl font-bold tracking-wider neon-glow"><i class="fa-solid fa-cubes"></i> PLAY&EARN</span>
+                </div>
+                <button onclick="handleLogout()" class="text-xs bg-red-500/10 hover:bg-red-500/20 text-red-400 px-3 py-1.5 rounded-lg border border-red-500/20 transition">
+                    <i class="fa-solid fa-right-from-bracket"></i> Đăng xuất
+                </button>
+            </div>
+        </header>
+
+        <main class="max-w-md mx-auto px-4 mt-6">
+            <!-- Thẻ Chào mừng -->
+            <div class="bg-gradient-to-r from-[#151d30] to-[#1e2942] p-4 rounded-2xl border border-gray-800 mb-6 flex items-center space-x-4">
+                <div class="h-10 w-10 bg-[#00ff88]/10 text-[#00ff88] rounded-full flex items-center justify-center text-lg font-bold">T</div>
+                <div>
+                    <h3 class="font-medium text-sm text-gray-300">Xin chào, Thành viên!</h3>
+                    <p class="text-xs text-gray-500">ID người dùng: #98321</p>
+                </div>
+            </div>
+
+            <!-- Khối thống kê số dư tiền -->
+            <div class="bg-[#151d30] rounded-2xl border border-gray-800 p-6 shadow-xl mb-6 relative overflow-hidden">
+                <div class="absolute -right-6 -bottom-6 text-gray-800/20 text-8xl pointer-events-none">
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+                <p class="text-xs text-gray-400 tracking-wider uppercase font-semibold">Tổng tài sản tích lũy</p>
+                <div class="text-4xl font-extrabold text-[#00ff88] my-2 tracking-tight neon-glow" id="xu-balance">0 Xu</div>
+                <div class="text-sm font-medium text-amber-400 flex items-center space-x-1" id="usd-balance">
+                    <i class="fa-solid fa-dollar-sign"></i> <span>0.00 USD</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mt-6 pt-4 border-t border-gray-800 text-center">
+                    <div>
+                        <p class="text-[11px] text-gray-500 uppercase">Đã xem</p>
+                        <p class="text-sm font-bold text-white mt-0.5" id="ads-count">0 Video</p>
+                    </div>
+                    <div>
+                        <p class="text-[11px] text-gray-500 uppercase">Tỷ giá quy đổi</p>
+                        <p class="text-sm font-bold text-white mt-0.5">1000 Xu = $1.00</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Khu vực kiếm tiền chính -->
+            <div class="space-y-4">
+                <!-- NÚT BẤM XEM QUẢNG CÁO CHÍNH -->
+                <button onclick="watchAdToEarn()" class="btn-pulse w-full bg-gradient-to-r from-[#00ff88] to-[#00d177] text-[#0b0f19] font-extrabold py-4 px-6 rounded-xl shadow-lg transition duration-200 active:scale-95 flex items-center justify-center space-x-3 text-lg">
+                    <i class="fa-solid fa-circle-play text-xl"></i>
+                    <span>🎬 XEM QUẢNG CÁO (+10 XU)</span>
+                </button>
+
+                <!-- NÚT BẤM YÊU CẦU RÚT TIỀN -->
+                <button onclick="requestWithdraw()" class="w-full bg-[#151d30] hover:bg-[#1e2942] text-white border border-gray-800 font-bold py-3.5 px-6 rounded-xl transition duration-150 flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-money-bill-transfer text-amber-400"></i>
+                    <span>💸 Yêu Cầu Rút Tiền Về MoMo</span>
+                </button>
+            </div>
+            
+            <p class="text-center text-[11px] text-gray-600 mt-8">Hệ thống thanh toán tự động hỗ trợ Ví MoMo & Ngân hàng Nội địa.</p>
+        </main>
+    </div>
+
+    <!-- LOGIC XỬ LÝ SỰ KIỆN (JAVASCRIPT) -->
+    <script>
+        let points = 0;
+        let adsWatched = 0;
+
+        // Giả lập xử lý đăng nhập
+        function handleLogin(event) {
+            event.preventDefault();
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-dashboard').classList.remove('hidden');
+        }
+
+        // Giả lập đăng xuất
+        function handleLogout() {
+            document.getElementById('main-dashboard').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+        }
+
+        // Hàm kiếm tiền cốt lõi khi bấm nút quảng cáo
+        function watchAdToEarn() {
+            // Tạm thời để google.com, sau 48h được PopAds duyệt thì bạn thay link PopAds vào đây
+            window.open("https://google.com", "_blank");
+            
+            // Cộng điểm số và cập nhật lên màn hình ngay lập tức
+            points += 10;
+            adsWatched += 1;
+            
+            document.getElementById("xu-balance").innerText = points + " Xu";
+            document.getElementById("ads-count").innerText = adsWatched + " Video";
+            
+            // Tính số tiền USD (1000 Xu = 1 USD)
+            let usdValue = (points / 1000).toFixed(2);
+            document.getElementById("usd-balance").innerHTML = `<i class="fa-solid fa-dollar-sign"></i> <span>${usdValue} USD</span>`;
+        }
+
+        // Hàm xử lý yêu cầu rút tiền
+        function requestWithdraw() {
+            if (points < 1000) {
+                alert(`[THÔNG BÁO THẤT BẠI]\n\nSố dư của bạn hiện tại là ${points} Xu. Bạn cần tích lũy tối thiểu 1000 Xu (tương đương 1.00 USD) để làm lệnh rút tiền về ví MoMo!`);
+            } else {
+                let sdtMoMo = prompt("Nhập số điện thoại đăng ký ví MoMo của bạn:");
+                if(sdtMoMo) {
+                    alert(`[GỬI YÊU CẦU THÀNH CÔNG]\n\nHệ thống đã ghi nhận yêu cầu rút ${points} Xu về ví MoMo: ${sdtMoMo}.\nTiền sẽ được duyệt gửi trong vòng 24h làm việc!`);
+                    points = 0; // reset điểm sau khi rút thành công
+                    document.getElementById("xu-balance").innerText = "0 Xu";
+                    document.getElementById("usd-balance").innerHTML = `<i class="fa-solid fa-dollar-sign"></i> <span>0.00 USD</span>`;
+                }
+            }
+        }
+    </script>
+</body>
+  </html>
+  
